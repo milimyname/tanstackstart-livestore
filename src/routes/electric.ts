@@ -10,7 +10,6 @@ const electricHost = "http://localhost:30000";
 export const ServerRoute = createServerFileRoute("/electric").methods({
   // Client pulls from the server to get the latest mutation events
   GET: async ({ request }) => {
-    console.log("Electric request received");
     const searchParams = new URL(request.url).searchParams;
     const { url, storeId, needsInit, payload } = makeElectricUrl({
       electricHost,
@@ -19,13 +18,6 @@ export const ServerRoute = createServerFileRoute("/electric").methods({
       // sourceId: 'your-source-id',
       // sourceSecret: 'your-source-secret',
       apiSecret: "change-me-electric-secret",
-    });
-
-    console.log("Electric request:", {
-      url,
-      storeId,
-      needsInit,
-      payload,
     });
 
     if ((payload as any)?.authToken !== "insecure-token-change-me") {
